@@ -87,7 +87,7 @@ python bot/main.py
 
 Папка `web/` не требует сборки — это чистый `HTML/CSS/JS`:
 
-- **GitHub Pages:** загрузите репозиторий на GitHub → *Settings → Pages* → укажите папку `/web` (или ветку с содержимым `web/`).
+- **GitHub Pages (рекомендуется):** в проекте уже готов workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), который публикует только папку `web/`. В настройках репозитория откройте **Settings → Pages → Source** и выберите **GitHub Actions**, затем сделайте `git push` в `main`.
 - **Vercel / Netlify:** перетащите папку `web/` в панель Netlify Drop или выберите `web` как *Root Directory* в Vercel.
 - **Telegram Mini App:** пропишите HTTPS-ссылку на задеплоенный сайт в `WEB_APP_URL` внутри `bot/.env` — бот автоматически добавит кнопки открытия как **Mini App** и в обычном браузере (для удобного использования F12 на ПК).
 
