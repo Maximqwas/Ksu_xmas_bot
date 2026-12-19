@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Секретный раздел 2027 // Operation: Santa's Firewall</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!--
+    [HIDDEN_CHECKPOINT_TRIGGER]
+    Trigger code for Bot (Level 6 -> Hidden Question 7): HEARTBEAT_2027
+    Hint for Q7: Remember our anniversary counter! ❤️
+  -->
+
+  <div class="app-shell">
+    <header class="hero">
+      <div class="badge">🕵️‍♀️ LEVEL 6 // SECRET CHECKPOINT FOUND</div>
+      <h1>Секретный сейф <span class="accent">2027</span></h1>
+      <p class="subtitle">
+        Отличная веб-разведка! Ты нашла скрытый раздел через <code>robots.txt</code>.
+      </p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>❤️ Перехваченный лог «Протокол Сердца»</h2>
+        <p>
+          Система безопасности обнаружила особую запись, которую Баг 2026 года не смог зашифровать —
+          потому что она защищена самым надёжным алгоритмом: нашей историей.
+        </p>
+
+        <div class="sql-preview">
+          <div class="sql-preview-label">osint_memory_dump.log</div>
+          <code>
+            [OK] target: Лучший специалист по кибербезопасности 🎓<br />
+            [OK] mission_status: Почти у финала!<br />
+            [NOTE] Подсказка к скрытому 7-му вопросу: вспомни, сколько прекрасных лет мы уже вместе ❤️
+          </code>
+        </div>
+
+        <p>
+          Нажми секретную кнопку ниже, чтобы извлечь <strong>триггер-код</strong> для Telegram-бота
+          и разблокировать <strong>7-й скрытый вопрос</strong>:
+        </p>
+
+        <div class="actions-row">
+          <button type="button" id="btn-reveal-trigger" class="btn-primary">
+            🔓 Активировать скрытый триггер
+          </button>
+          <a href="../index.html" class="btn-ghost" style="text-decoration: none;">
+            ← Вернуться в терминал
+          </a>
+        </div>
+
+        <div id="trigger-box" class="alert-box success hidden" style="margin-top: 16px;">
+          <h3>✨ Триггер-код для Telegram-бота:</h3>
+          <div class="flag-banner" id="trigger-code-value">HEARTBEAT_2027</div>
+          <p class="muted-small">
+            Отправь код <code>HEARTBEAT_2027</code> (или команду <code>/heartbeat_2027</code>) в Telegram-бот,
+            чтобы открыть скрытый 7-й вопрос!
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btn-reveal-trigger");
+    const box = document.getElementById("trigger-box");
+    btn.addEventListener("click", () => {
+      box.classList.remove("hidden");
+      btn.textContent = "✅ Триггер извлечён";
+    });
+    console.log("%c❤️ Секретный триггер для бота: HEARTBEAT_2027", "color:#ff3b6b;font-size:14px;font-weight:bold;");
+  </script>
+  <script src="../app.js"></script>
+</body>
+</html>
