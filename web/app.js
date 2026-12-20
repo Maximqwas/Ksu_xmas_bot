@@ -225,11 +225,11 @@ if (termForm) {
         if (arg.toLowerCase() === "readme.txt") {
           appendTerm("Записка от помощника-эльфа: «Крампус стёр половину файлов, но я успел спрятать первый флаг прямо в HTML-коде этой страницы в Base64. Нажми F12 и восстанови его!»", "gold");
         } else if (arg.toLowerCase() === "robots.txt") {
-          appendTerm("Открой /robots.txt в браузере — там список скрытых разделов (осторожно, Крампус расставил ловушки!).", "ok");
+          appendTerm("Файл доступен по адресу /robots.txt в браузере.", "ok");
         } else if (arg.toLowerCase() === "krampus_note.log") {
-          appendTerm("😈 [KRAMPUS.EXE]: «Я перенёс все подарки в /north-pole-vault/ и оставил копию в /admin-backup/. Удачи их найти, ха-ха!»", "err");
+          appendTerm("[INTERCEPT 10.20.26.66] Узел /krampus-lair/ активен. Резервные копии перенесены в /north-pole-vault/ и /admin-backup/.", "err");
         } else if (arg.toLowerCase() === "vault_map.txt") {
-          appendTerm("[ELF_MAP] Найденные директории: /admin-backup/ | /elf-diary/ | /santa-logs/ | /krampus-lair/ (часть — ловушки!)", "gold");
+          appendTerm("[DIR_INDEX] /admin-backup/ | /elf-diary/ | /north-pole-vault/ | /santa-logs/ | /krampus-lair/", "gold");
         } else if (arg.toLowerCase() === "olivie-recipe-backup.txt") {
           appendTerm("Файл доступен по прямому адресу /olivie-recipe-backup.txt в браузере.", "muted");
         } else {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Santa Server Access Logs</title>
+  <title>/var/log/santa_access.log</title>
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
@@ -11,32 +11,26 @@
   <div class="app-shell">
     <header class="hero">
       <div class="badge">📜 /VAR/LOG/SANTA_ACCESS.LOG</div>
-      <h1>Логи сервера <span class="accent">Санты</span></h1>
-      <p class="subtitle">Фрагмент журнала входящих запросов за последние 24 часа.</p>
+      <h1>Журнал доступа <span class="accent">SantaOS</span></h1>
+      <p class="subtitle">Последние записи веб-сервера nginx/1.27.3 (Северный полюс).</p>
     </header>
     <main>
       <section class="card">
-        <h2>🔎 Перехваченные запросы</h2>
-        <div class="sql-preview" style="line-height:1.7;">
+        <h2>🔎 access.log (tail -n 10)</h2>
+        <div class="sql-preview" style="line-height:1.75;">
           <code>
-            [2026-12-20 01:02:11] 10.20.26.66 GET /admin-backup/ -> 200 OK (HONEYPOT)<br />
-            [2026-12-20 01:05:44] 10.20.26.66 GET /olivie-recipe-backup.txt -> 200 OK<br />
-            [2026-12-20 01:14:09] 10.20.26.66 POST /login?user=krampus -> 403 FORBIDDEN<br />
-            [2026-12-20 01:19:33] 192.168.12.25 GET /north-pole-vault/ -> 500 FAKE_VAULT<br />
-            [2026-12-20 02:15:02] 127.0.0.1   PUT /secret-gift-2027/ -> 201 CREATED (ELF_BACKUP)<br />
-            [2026-12-20 02:18:55] 10.20.26.66 GET /coffee -> 418 I'M A TEAPOT<br />
-            [2026-12-20 03:00:00] 10.20.26.66 GET /krampus-lair/ -> 200 OK (TRAP)<br />
-            [2026-12-20 03:45:12] 192.168.12.25 GET /elf-diary/ -> 200 OK
+            10.20.26.66 - - [20/Dec/2026:01:02:11 +0300] "GET /admin-backup/ HTTP/2.0" 200 2418<br />
+            10.20.26.66 - - [20/Dec/2026:01:05:44 +0300] "GET /olivie-recipe-backup.txt HTTP/2.0" 200 512<br />
+            10.20.26.66 - - [20/Dec/2026:01:14:09 +0300] "POST /api/v1/auth HTTP/2.0" 403 184<br />
+            192.168.12.25 - - [20/Dec/2026:01:19:33 +0300] "GET /north-pole-vault/ HTTP/2.0" 200 3104<br />
+            127.0.0.1 - - [20/Dec/2026:02:15:02 +0300] "PUT /secret-gift-2027/index.html HTTP/2.0" 201 2890<br />
+            10.20.26.66 - - [20/Dec/2026:02:18:55 +0300] "GET /coffee HTTP/2.0" 418 92<br />
+            10.20.26.66 - - [20/Dec/2026:03:00:00 +0300] "GET /krampus-lair/ HTTP/2.0" 200 2740<br />
+            192.168.12.25 - - [20/Dec/2026:03:45:12 +0300] "GET /elf-diary/ HTTP/2.0" 200 2195
           </code>
         </div>
-        <p class="muted-small">
-          Подсказка: в настоящих логах самое важное всегда прячется среди шума 😉
-        </p>
         <div class="actions-row">
-          <a href="../admin-backup/" class="btn-ghost" style="text-decoration:none;">/admin-backup/</a>
-          <a href="../krampus-lair/" class="btn-ghost" style="text-decoration:none;">/krampus-lair/</a>
-          <a href="../elf-diary/" class="btn-ghost" style="text-decoration:none;">/elf-diary/</a>
-          <a href="../index.html" class="btn-primary" style="text-decoration:none;">← Вернуться в терминал</a>
+          <a href="../index.html" class="btn-ghost" style="text-decoration:none;">← Вернуться в терминал</a>
         </div>
       </section>
     </main>

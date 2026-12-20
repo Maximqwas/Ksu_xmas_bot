@@ -3,46 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Дневник помощника-эльфа // Обрывки</title>
+  <title>elf_diary.log — Системные заметки</title>
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <!--
-    Base64-ловушка от Крампуса:
-    S3JhbXB1cyBzYXlzOiBOaWNlIHRyeSwgQWdlbnQhIExvb2sgZGVlcGVyIDsp
-    (Декодируется в шутку, а не во флаг!)
+    backup_fragment_b64: S3JhbXB1cyBzYXlzOiBOaWNlIHRyeSwgQWdlbnQhIExvb2sgZGVlcGVyIDsp
   -->
   <div class="app-shell">
     <header class="hero">
-      <div class="badge">📓 ELF_DIARY.LOG // CORRUPTED</div>
-      <h1>Дневник <span class="accent">помощника-эльфа</span></h1>
-      <p class="subtitle">Уцелевшие заметки, обрывки мыслей и подозрительные следы Крампуса.</p>
+      <div class="badge">📓 /ELF-DIARY/ // INTERNAL NOTES</div>
+      <h1>Рабочий журнал <span class="accent">помощника-эльфа</span></h1>
+      <p class="subtitle">Фрагмент локальных записей сисадмина резиденции. Часть строк повреждена.</p>
     </header>
     <main>
       <section class="card">
         <h2>📅 18 декабря · 23:41</h2>
         <p>
-          Крампус проник в серверную и начал плодить фальшивые папки! Я насчитал минимум пять
-          ложных страниц — он специально путает следы, чтобы наш агент потратила время на приманки.
+          На серверах зафиксирована аномальная активность с узла <code>10.20.26.66</code>.
+          Перенёс старые дампы в <code>/admin-backup/</code> и закрыл доступ к <code>/north-pole-vault/</code>
+          до выяснения обстоятельств.
         </p>
 
         <h2>📅 19 декабря · 02:15</h2>
         <p>
-          Успел переслать часть ключей нашему связному в мире людей (надеюсь, его не раскроют без
-          эльфийских ушек!). Самую важную запись я спрятал в папке, в названии которой есть
-          <strong>слово «подарок» на английском и наступающий год</strong>.
+          Связь с Северным полюсом почти полностью заглушена. Передал часть пакетов нашему
+          связному в мире людей. Главный резервный файл 2027 года переложил в отдельный
+          каталог и прописал запрет индексации, чтобы его не задели сканеры.
         </p>
 
         <h2>📅 20 декабря · 04:04</h2>
         <p class="muted-small">
-          <code>[DATA CORRUPTED] ...не ходи в /krampus-lair/ ... там кнопка убегает... B4s364_f4k3: S3JhbXB1cyBzYXlzOiBOaWNlIHRyeSwgQWdlbnQhIExvb2sgZGVlcGVyIDsp ...</code>
+          <code>[SYNC_ERR] chunk_04 lost ... ref: /santa-logs/ ... payload: S3JhbXB1cyBzYXlzOiBOaWNlIHRyeSwgQWdlbnQhIExvb2sgZGVlcGVyIDsp</code>
         </p>
 
         <div class="actions-row">
-          <a href="../santa-logs/" class="btn-primary" style="text-decoration:none;">📜 Открыть логи сервера</a>
-          <a href="../north-pole-vault/" class="btn-ghost" style="text-decoration:none;">🧊 Сейф Северного полюса</a>
-          <a href="../robots.txt" class="btn-ghost" style="text-decoration:none;">🤖 Ещё раз в robots.txt</a>
+          <a href="../santa-logs/" class="btn-ghost" style="text-decoration:none;">/santa-logs/</a>
+          <a href="../north-pole-vault/" class="btn-ghost" style="text-decoration:none;">/north-pole-vault/</a>
           <a href="../index.html" class="btn-ghost" style="text-decoration:none;">← В терминал</a>
         </div>
       </section>

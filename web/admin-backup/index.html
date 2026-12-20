@@ -3,40 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Backup // Krampus Honeypot</title>
+  <title>Index of /admin-backup/ — SantaOS Archive</title>
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <!--
-    [HONEYPOT_ALERT]
-    Ха! Попалась в ловушку Крампуса!
-    Флаг ниже — ФАЛЬШИВЫЙ. Настоящий путь спрятан в другом месте robots.txt!
+    [ARCHIVE_NODE_02]
+    Last sync: 2026-12-19 23:58:14 UTC
+    Checksum: sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+    Migration note: active keys rotated to /north-pole-vault/
   -->
   <div class="app-shell">
     <header class="hero">
-      <div class="badge" style="color:#ff3b6b;border-color:rgba(255,59,107,0.5);">⚠️ HONEYPOT DETECTED // KRAMPUS.EXE</div>
-      <h1>Резервная копия <span class="accent" style="color:#ff3b6b;">админки</span></h1>
-      <p class="subtitle">Архив <code>/admin-backup/</code> — статус: ПОВРЕЖДЕНО КРАМПУСОМ</p>
+      <div class="badge">🗄️ /ADMIN-BACKUP/ // READ-ONLY SNAPSHOT</div>
+      <h1>Архив <span class="accent">администратора</span></h1>
+      <p class="subtitle">Устаревшие резервные копии панели управления SantaOS (2024–2026).</p>
     </header>
     <main>
       <section class="card">
-        <h2>😈 Попалась, Агент!</h2>
-        <p>
-          Ты зашла в <strong>ловушку (honeypot)</strong>, которую Крампус подбросил в <code>robots.txt</code>,
-          чтобы сбить тебя со следа.
-        </p>
-        <div class="flag-banner" style="border-color:#ff3b6b;color:#ff8fa8;">
-          NY2027{f4k3_fl4g_kr4mpus_tr0ll}
+        <h2>📁 Снимки конфигурации</h2>
+        <div class="sql-preview" style="line-height:1.8;">
+          <code>
+            2025-12-31 23:59  backup_2025_final.tar.gz   [42.1 MB]  LOCKED<br />
+            2026-06-14 04:12  elves_db_dump.sql.enc      [18.4 MB]  ENCRYPTED<br />
+            2026-12-18 19:03  firewall_rules_legacy.cfg  [12.8 KB]  DEPRECATED<br />
+            2026-12-19 23:58  token_revoked.key          [64 B]     EXPIRED
+          </code>
         </div>
         <p class="muted-small">
-          *(Спойлер: бот этот флаг не примет — он поддельный! Попробуй проверить другие пути:
-          может быть, эльф оставил зацепку в логах сервера или своём дневнике?)*
+          Последний отозванный токен сессии (2026): <code>NY2026{s4nt4_l3g4cy_b4ckup_revoked}</code>
+        </p>
+        <p class="muted-small">
+          Система переведена в режим чтения. Журналы доступа хранятся в
+          <a href="../santa-logs/" style="color:#00f5d4;">/santa-logs/</a>,
+          основное хранилище — в <a href="../north-pole-vault/" style="color:#00f5d4;">/north-pole-vault/</a>.
         </p>
         <div class="actions-row">
-          <a href="../santa-logs/" class="btn-primary" style="text-decoration:none;">📜 Посмотреть логи сервера</a>
-          <a href="../elf-diary/" class="btn-ghost" style="text-decoration:none;">📓 Дневник эльфа</a>
-          <a href="../index.html" class="btn-ghost" style="text-decoration:none;">← В терминал</a>
+          <a href="../index.html" class="btn-ghost" style="text-decoration:none;">← Вернуться в терминал</a>
         </div>
       </section>
     </main>

@@ -3,78 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Логово Крампуса // DANGER</title>
+  <title>KRAMPUS_NODE // C2-04</title>
   <link rel="stylesheet" href="../styles.css" />
-  <style>
-    .runaway-zone {
-      position: relative;
-      min-height: 120px;
-      margin: 16px 0;
-      border: 1px dashed rgba(255, 59, 107, 0.45);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    #btn-stop-krampus {
-      position: absolute;
-      transition: left 0.15s ease, top 0.15s ease;
-    }
-  </style>
 </head>
 <body>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <div class="app-shell">
     <header class="hero">
-      <div class="badge" style="color:#ff3b6b;border-color:rgba(255,59,107,0.5);">🔥 KRAMPUS LAIR // SECTOR 666</div>
-      <h1>Логово <span class="accent" style="color:#ff3b6b;">Крампуса</span></h1>
-      <p class="subtitle">Эльф же предупреждал не заходить сюда! 😈</p>
+      <div class="badge" style="color:#ff3b6b;border-color:rgba(255,59,107,0.5);">🔥 KRAMPUS_C2 // NODE-04</div>
+      <h1>Узел управления <span class="accent" style="color:#ff3b6b;">Krampus.exe</span></h1>
+      <p class="subtitle">Удалённая консоль синхронизации шифровальщика. Требуется ключ оператора.</p>
     </header>
     <main>
       <section class="card">
-        <h2>😈 Кнопка экстренного отключения Крампуса</h2>
-        <p>
-          Попробуй нажать кнопку ниже, чтобы немедленно остановить Крампуса без прохождения квеста!
-        </p>
-        <div class="runaway-zone" id="runaway-zone">
-          <button type="button" id="btn-stop-krampus" class="btn-primary">
-            🛑 Отключить Крампуса
-          </button>
+        <h2>📡 Статус перехвата</h2>
+        <div class="sql-preview" style="line-height:1.7;">
+          <code id="c2-status">
+            [NODE] 10.20.26.66:4444 — ACTIVE<br />
+            [TARGET] north-pole-2027.local — ENCRYPTED<br />
+            [KEY_EXCHANGE] Waiting for operator signature...
+          </code>
         </div>
-        <p id="krampus-taunt" class="muted-small">
-          Статус: Крампус смеётся над попытками нажать кнопку.
-        </p>
+        <form id="c2-form" class="inline-form" autocomplete="off">
+          <input type="text" id="c2-key" placeholder="Введите ключ оператора C2..." required />
+          <button type="submit" class="btn-primary">Отправить</button>
+        </form>
+        <div id="c2-feedback" class="feedback" aria-live="polite"></div>
         <div class="actions-row">
-          <a href="../elf-diary/" class="btn-ghost" style="text-decoration:none;">📓 Читать дневник эльфа</a>
-          <a href="../index.html" class="btn-ghost" style="text-decoration:none;">← Сбежать в терминал</a>
+          <a href="../admin-backup/" class="btn-ghost" style="text-decoration:none;">/admin-backup/</a>
+          <a href="../santa-logs/" class="btn-ghost" style="text-decoration:none;">/santa-logs/</a>
+          <a href="../index.html" class="btn-ghost" style="text-decoration:none;">← В терминал</a>
         </div>
       </section>
     </main>
   </div>
   <script>
-    const zone = document.getElementById("runaway-zone");
-    const btn = document.getElementById("btn-stop-krampus");
-    const taunt = document.getElementById("krampus-taunt");
-    let dodges = 0;
-    const phrases = [
-      "Ха-ха, не поймала! 😈",
-      "Слишком медленно, Агент!",
-      "Крампус так просто не сдаётся!",
-      "Подсказка: это ловушка — настоящего флага здесь нет 😉"
-    ];
-
-    function dodge() {
-      const maxX = Math.max(10, zone.clientWidth - btn.offsetWidth - 12);
-      const maxY = Math.max(10, zone.clientHeight - btn.offsetHeight - 12);
-      btn.style.left = Math.floor(Math.random() * maxX) + "px";
-      btn.style.top = Math.floor(Math.random() * maxY) + "px";
-      taunt.textContent = phrases[dodges % phrases.length];
-      dodges++;
-    }
-
-    btn.addEventListener("mouseenter", dodge);
-    btn.addEventListener("click", dodge);
+    const form = document.getElementById("c2-form");
+    const fb = document.getElementById("c2-feedback");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      fb.className = "feedback err";
+      fb.textContent = "⛔ ERR_AUTH_C2: Неверная подпись оператора. Сессия отклонена узлом 10.20.26.66.";
+    });
   </script>
   <script src="../app.js"></script>
 </body>
