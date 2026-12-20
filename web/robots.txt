@@ -1,10 +1,15 @@
 User-agent: *
-Disallow: /secret-gift-2027/
+Disallow: /admin-backup/
 Disallow: /olivie-recipe-backup.txt
+Disallow: /north-pole-vault/
+Disallow: /elf-diary/
+Disallow: /santa-logs/
+Disallow: /secret-gift-2027/
+Disallow: /krampus-lair/
 
 # -------------------------------------------------------------------
-# [SANTA_OSINT_LOG]
-# Молодец, что проверила robots.txt!
-# Загляни по пути /secret-gift-2027/ — там спрятан триггер
-# для секретного 7-го вопроса (и тёплая подсказка к нему).
+# [ELF_RECON_LOG]
+# Крампус накидал сюда кучу ловушек и фальшивых директорий!
+# Только ОДИН из этих путей ведёт к настоящему скрытому чекпоинту 2027.
+# Будь внимательна, Агент!
 # -------------------------------------------------------------------

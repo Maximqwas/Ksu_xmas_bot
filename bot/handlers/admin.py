@@ -9,9 +9,22 @@ from aiogram.types import Message
 
 from config import Config
 from db import QuestDatabase
-from states import AdminStates
+from handlers.utils import send_question
+from quest_data import build_questions
+from states import AdminStates, QuestStates
 
 router = Router(name="admin")
+
+QUESTION_STATES = {
+    1: QuestStates.waiting_q1,
+    2: QuestStates.waiting_q2,
+    3: QuestStates.waiting_q3,
+    4: QuestStates.waiting_q4,
+    5: QuestStates.waiting_q5,
+    6: QuestStates.waiting_q6,
+    7: QuestStates.waiting_q7,
+    8: QuestStates.waiting_q8,
+}
 
 
 def _is_admin(user_id: int, config: Config) -> bool:
@@ -113,3 +126,32 @@ async def cmd_reset(message: Message, state: FSMContext, db: QuestDatabase, conf
     await message.answer(
         "♻️ Прогресс квеста полностью сброшен. Отправь /start, чтобы пройти заново."
     )
+
+
+@router.message(Command("q"))
+async def cmd_jump_question(
+    message: Message,
+    state: FSMContext,
+    db: QuestDatabase,
+    config: Config,
+) -> None:
+    """Админ-команда: перейти сразу к любому вопросу 1..8 для тестирования (например, /q 6)."""
+    if not message.from_user or not _is_admin(message.from_user.id, config):
+        await message.answer("⛔ Команда /q доступна только администратору.")
+        return
+
+    parts = (message.text or "").split()
+    if len(parts) < 2 or not parts[1].isdigit() or int(parts[1]) not in QUESTION_STATES:
+        await message.answer(
+            "🛠️ Использование: <code>/q 6</code> (укажи номер вопроса от 1 до 8)."
+        )
+        return
+
+    q_num = int(parts[1])
+    target_state = QUESTION_STATES[q_num]
+    await db.upsert_user(message.from_user.id, target_state.state)
+    await state.set_state(target_state)
+
+    questions = build_questions(config)
+    await message.answer(f"🛠️ <i>[Админ-тест] Переход сразу к вопросу {q_num}/8:</i>")
+    await send_question(message, questions[q_num])

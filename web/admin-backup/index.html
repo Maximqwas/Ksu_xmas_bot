@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Backup // Krampus Honeypot</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <!--
+    [HONEYPOT_ALERT]
+    Ха! Попалась в ловушку Крампуса!
+    Флаг ниже — ФАЛЬШИВЫЙ. Настоящий путь спрятан в другом месте robots.txt!
+  -->
+  <div class="app-shell">
+    <header class="hero">
+      <div class="badge" style="color:#ff3b6b;border-color:rgba(255,59,107,0.5);">⚠️ HONEYPOT DETECTED // KRAMPUS.EXE</div>
+      <h1>Резервная копия <span class="accent" style="color:#ff3b6b;">админки</span></h1>
+      <p class="subtitle">Архив <code>/admin-backup/</code> — статус: ПОВРЕЖДЕНО КРАМПУСОМ</p>
+    </header>
+    <main>
+      <section class="card">
+        <h2>😈 Попалась, Агент!</h2>
+        <p>
+          Ты зашла в <strong>ловушку (honeypot)</strong>, которую Крампус подбросил в <code>robots.txt</code>,
+          чтобы сбить тебя со следа.
+        </p>
+        <div class="flag-banner" style="border-color:#ff3b6b;color:#ff8fa8;">
+          NY2027{f4k3_fl4g_kr4mpus_tr0ll}
+        </div>
+        <p class="muted-small">
+          *(Спойлер: бот этот флаг не примет — он поддельный! Попробуй проверить другие пути:
+          может быть, эльф оставил зацепку в логах сервера или своём дневнике?)*
+        </p>
+        <div class="actions-row">
+          <a href="../santa-logs/" class="btn-primary" style="text-decoration:none;">📜 Посмотреть логи сервера</a>
+          <a href="../elf-diary/" class="btn-ghost" style="text-decoration:none;">📓 Дневник эльфа</a>
+          <a href="../index.html" class="btn-ghost" style="text-decoration:none;">← В терминал</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../app.js"></script>
+</body>
+</html>

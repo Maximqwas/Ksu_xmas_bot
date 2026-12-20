@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сейф Северного полюса // 99% Error</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="badge">🧊 NORTH POLE VAULT // SECTOR 0xFF</div>
+      <h1>Сейф <span class="accent">Северного полюса</span></h1>
+      <p class="subtitle">Экспериментальное хранилище подарков. Внимание: нестабильный сектор!</p>
+    </header>
+    <main>
+      <section class="card">
+        <h2>🔐 Автоматическая расшифровка сейфа</h2>
+        <p>
+          Нажми кнопку, чтобы запустить перебор ключа к главному хранилищу Крампуса...
+        </p>
+        <div class="sql-preview">
+          <div class="sql-preview-label">vault_decryptor.exe</div>
+          <code id="vault-log">[IDLE] Ожидание запуска расшифровки...</code>
+        </div>
+        <div class="actions-row">
+          <button type="button" id="btn-crack-vault" class="btn-primary">⚡ Запустить расшифровку</button>
+          <a href="../krampus-lair/" class="btn-ghost" style="text-decoration:none;">🔥 Проверить логово Крампуса</a>
+          <a href="../index.html" class="btn-ghost" style="text-decoration:none;">← В терминал</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const log = document.getElementById("vault-log");
+    const btn = document.getElementById("btn-crack-vault");
+    btn.addEventListener("click", () => {
+      btn.disabled = true;
+      const steps = [
+        "[12%] Подключение к Северному полюсу...",
+        "[47%] Обход снежного файрвола...",
+        "[83%] Извлечение главного подарка 2027...",
+        "[99%] Почти готово! Осталось 0.001 сек...",
+        "[ERROR 0x26] 😈 КРАМПУС ПЕРЕХВАТИЛ СЕССИЮ! Этот сейф — пустая приманка. Ищи настоящий путь в robots.txt!"
+      ];
+      let i = 0;
+      const timer = setInterval(() => {
+        log.textContent = steps[i];
+        i++;
+        if (i >= steps.length) {
+          clearInterval(timer);
+          btn.disabled = false;
+          btn.textContent = "🔄 Попробовать ещё раз (спойлер: не поможет)";
+        }
+      }, 750);
+    });
+  </script>
+  <script src="../app.js"></script>
+</body>
+</html>

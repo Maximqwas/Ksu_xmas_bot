@@ -7,12 +7,17 @@
      но при открытии в StegOnline / Aperisolve / StegSolve (Red Plane 0) текст
      проявляется идеально чётко! Всегда сохраняется в PNG без потерь.
 
-  2) --mode polaroid (для СВОЕЙ фотографии — вскрывается даже с телефона):
+  2) --mode overlay (поверх САМОЙ фотографии с очень маленькой прозрачностью):
+     Накладывает секретный текст прямо поверх фото с минимальной непрозрачностью
+     (--alpha 14 из 255 ≈ 5%). Почти не видно глазом, но проявляется при
+     выкручивании контраста/яркости/экспозиции или в редакторе фото.
+
+  3) --mode polaroid (для СВОЕЙ фотографии — вскрывается даже с телефона):
      Добавляет к фото стильную тёмную нижнюю рамку и прячет текст в ней с
      разницей +5 RGB. Проявляется при выкручивании яркости/теней/контраста
      или заливке в Paint.
 
-  3) --mode dark (без исходного фото):
+  4) --mode dark (без исходного фото):
      Генерирует тёмную кибер-открытку со скрытым текстом (+5 RGB).
 
 Примеры запуска:
@@ -127,6 +132,99 @@ def create_lsb_on_photo(
         print(f"[OK] Превью слоя Red Plane 0 сохранено: {preview_path} (не отправляй этот файл девушке!)")
 
 
+def _find_darkest_box(img, box_w: int, box_h: int, margin: int = 36) -> tuple[int, int]:
+    """Находит самую тёмную область на фото (обычно угол/тень), чтобы спрятать текст максимально естественно."""
+    from PIL import ImageStat
+
+    gray = img.convert("L")
+    w, h = gray.size
+    candidates = [
+        (margin, h - box_h - margin),                  # bottom-left
+        (w - box_w - margin, h - box_h - margin),      # bottom-right
+        (margin, margin),                              # top-left
+        (w - box_w - margin, margin),                  # top-right
+        ((w - box_w) // 2, h - box_h - margin),        # bottom-center
+    ]
+    best_pos = candidates[0]
+    best_mean = 256.0
+    for x, y in candidates:
+        cx = max(0, min(w - box_w, x))
+        cy = max(0, min(h - box_h, y))
+        crop = gray.crop((cx, cy, cx + box_w, cy + box_h))
+        mean = ImageStat.Stat(crop).mean[0]
+        if mean < best_mean:
+            best_mean = mean
+            best_pos = (cx, cy)
+    return best_pos
+
+
+def create_overlay_on_photo(
+    input_path: Path,
+    output_path: Path,
+    text: str,
+    alpha: int = 10,
+    color: str = "white",
+    position: str = "darkest",
+    caption: str = "",
+) -> None:
+    """Накладывает секретный текст поверх фото с очень малой непрозрачностью (как на примере)."""
+    from PIL import Image, ImageDraw
+
+    if not input_path.exists():
+        raise SystemExit(f"Исходное фото не найдено: {input_path}")
+
+    base = Image.open(input_path).convert("RGBA")
+    w, h = base.size
+
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    # Необязательная яркая надпись-приманка сверху (как «Найди меня, если видишь»)
+    if caption:
+        cap_font, cap_box = _fit_font(draw, caption, int(w * 0.84), int(h * 0.12))
+        cw = cap_box[2] - cap_box[0]
+        cx = (w - cw) // 2 - cap_box[0]
+        cy = int(h * 0.06) - cap_box[1]
+        draw.text((cx, cy), caption, fill=(240, 245, 255, 235), font=cap_font)
+
+    # Подбираем размер скрытого текста (поменьше, чтобы органично прятался в углу/тени)
+    box_w_limit = int(w * (0.36 if position != "center" else 0.78))
+    box_h_limit = int(h * (0.14 if position != "center" else 0.30))
+    font, bbox = _fit_font(draw, text, box_w_limit, box_h_limit)
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    margin = max(28, int(w * 0.04))
+
+    if position == "center":
+        x = (w - tw) // 2
+        y = (h - th) // 2
+    elif position == "bottom-left":
+        x, y = margin, h - th - margin
+    elif position == "bottom-right":
+        x, y = w - tw - margin, h - th - margin
+    elif position == "top-left":
+        x, y = margin, margin
+    elif position == "top-right":
+        x, y = w - tw - margin, margin
+    else:  # "darkest" — автоматически ищем самый тёмный угол фото
+        x, y = _find_darkest_box(base, tw, th, margin=margin)
+
+    alpha_clamped = max(1, min(255, alpha))
+    rgb = (255, 255, 255) if color == "white" else (0, 0, 0)
+    draw.text((x - bbox[0], y - bbox[1]), text, fill=(*rgb, alpha_clamped), font=font)
+
+    result = Image.alpha_composite(base, overlay).convert("RGB")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    if output_path.suffix.lower() != ".png":
+        output_path = output_path.with_suffix(".png")
+    result.save(output_path, format="PNG")
+
+    pct = round((alpha_clamped / 255) * 100, 1)
+    print(f"[OK] Фото со скрытым текстом сохранено: {output_path}")
+    print(f"[OK] Текст: {text} | Позиция: {position} ({x},{y}) | Непрозрачность: {alpha_clamped}/255 ({pct}%)")
+
+
 def create_polaroid_hidden_layer(
     input_path: Path,
     output_path: Path,
@@ -211,11 +309,25 @@ def main() -> None:
     parser.add_argument("--text", type=str, default="78542", help="Секретный код или слово")
     parser.add_argument(
         "--mode",
-        choices=("lsb", "polaroid", "dark"),
+        choices=("lsb", "overlay", "polaroid", "dark"),
         default=None,
-        help="Режим: lsb (невидимый слой Red Plane 0 на фото), polaroid (тёмная рамка под фото), dark (тёмная карточка)",
+        help="Режим: lsb (Red Plane 0), overlay (полупрозрачный текст поверх фото), polaroid (тёмная рамка), dark (тёмная карточка)",
     )
     parser.add_argument("--delta", type=int, default=5, help="Разница RGB для режимов polaroid/dark (3..8)")
+    parser.add_argument("--alpha", type=int, default=10, help="Непрозрачность текста 1..255 для --mode overlay (по умолчанию 10 ≈ 4%%)")
+    parser.add_argument("--color", choices=("white", "black"), default="white", help="Цвет текста для --mode overlay")
+    parser.add_argument(
+        "--position",
+        choices=("darkest", "bottom-left", "bottom-right", "top-left", "top-right", "center"),
+        default="darkest",
+        help="Где спрятать текст для --mode overlay (darkest = автоматически в самом тёмном углу фото)",
+    )
+    parser.add_argument(
+        "--caption",
+        type=str,
+        default="",
+        help="Необязательная яркая надпись сверху для --mode overlay (например, 'Найди меня, если видишь')",
+    )
     parser.add_argument(
         "--preview",
         action="store_true",
@@ -229,6 +341,18 @@ def main() -> None:
         if not args.input:
             raise SystemExit("Для режима --mode lsb укажите исходное фото через --input path/to/photo.jpg")
         create_lsb_on_photo(args.input, args.output, args.text, save_preview=args.preview)
+    elif mode == "overlay":
+        if not args.input:
+            raise SystemExit("Для режима --mode overlay укажите исходное фото через --input path/to/photo.jpg")
+        create_overlay_on_photo(
+            args.input,
+            args.output,
+            args.text,
+            alpha=args.alpha,
+            color=args.color,
+            position=args.position,
+            caption=args.caption,
+        )
     elif mode == "polaroid":
         if not args.input:
             raise SystemExit("Для режима --mode polaroid укажите исходное фото через --input path/to/photo.jpg")

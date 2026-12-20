@@ -16,6 +16,14 @@ bot/.env
 *.sqlite3
 bot/data/
 
+# Personal photos, previews, and generated quest artifacts
+bot/assets/*.jpg
+bot/assets/*.jpeg
+bot/assets/*.webp
+bot/assets/*_PREVIEW.png
+bot/assets/hidden_layer_clue.png
+bot/assets/gift_2027_encrypted.zip
+
 # OS & Editors
 .DS_Store
 Thumbs.db

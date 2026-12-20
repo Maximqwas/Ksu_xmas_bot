@@ -219,13 +219,19 @@ if (termForm) {
         );
         break;
       case "ls":
-        appendTerm("readme.txt   robots.txt   olivie_backup.enc");
+        appendTerm("readme.txt   robots.txt   olivie-recipe-backup.txt   krampus_note.log   vault_map.txt");
         break;
       case "cat":
         if (arg.toLowerCase() === "readme.txt") {
           appendTerm("Записка от помощника-эльфа: «Крампус стёр половину файлов, но я успел спрятать первый флаг прямо в HTML-коде этой страницы в Base64. Нажми F12 и восстанови его!»", "gold");
         } else if (arg.toLowerCase() === "robots.txt") {
-          appendTerm("Открой /robots.txt в браузере — там спрятан секретный путь!", "ok");
+          appendTerm("Открой /robots.txt в браузере — там список скрытых разделов (осторожно, Крампус расставил ловушки!).", "ok");
+        } else if (arg.toLowerCase() === "krampus_note.log") {
+          appendTerm("😈 [KRAMPUS.EXE]: «Я перенёс все подарки в /north-pole-vault/ и оставил копию в /admin-backup/. Удачи их найти, ха-ха!»", "err");
+        } else if (arg.toLowerCase() === "vault_map.txt") {
+          appendTerm("[ELF_MAP] Найденные директории: /admin-backup/ | /elf-diary/ | /santa-logs/ | /krampus-lair/ (часть — ловушки!)", "gold");
+        } else if (arg.toLowerCase() === "olivie-recipe-backup.txt") {
+          appendTerm("Файл доступен по прямому адресу /olivie-recipe-backup.txt в браузере.", "muted");
         } else {
           appendTerm(`cat: ${arg || "(пусто)"}: файл не найден или зашифрован`, "err");
         }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santa Server Access Logs</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="badge">📜 /VAR/LOG/SANTA_ACCESS.LOG</div>
+      <h1>Логи сервера <span class="accent">Санты</span></h1>
+      <p class="subtitle">Фрагмент журнала входящих запросов за последние 24 часа.</p>
+    </header>
+    <main>
+      <section class="card">
+        <h2>🔎 Перехваченные запросы</h2>
+        <div class="sql-preview" style="line-height:1.7;">
+          <code>
+            [2026-12-20 01:02:11] 10.20.26.66 GET /admin-backup/ -> 200 OK (HONEYPOT)<br />
+            [2026-12-20 01:05:44] 10.20.26.66 GET /olivie-recipe-backup.txt -> 200 OK<br />
+            [2026-12-20 01:14:09] 10.20.26.66 POST /login?user=krampus -> 403 FORBIDDEN<br />
+            [2026-12-20 01:19:33] 192.168.12.25 GET /north-pole-vault/ -> 500 FAKE_VAULT<br />
+            [2026-12-20 02:15:02] 127.0.0.1   PUT /secret-gift-2027/ -> 201 CREATED (ELF_BACKUP)<br />
+            [2026-12-20 02:18:55] 10.20.26.66 GET /coffee -> 418 I'M A TEAPOT<br />
+            [2026-12-20 03:00:00] 10.20.26.66 GET /krampus-lair/ -> 200 OK (TRAP)<br />
+            [2026-12-20 03:45:12] 192.168.12.25 GET /elf-diary/ -> 200 OK
+          </code>
+        </div>
+        <p class="muted-small">
+          Подсказка: в настоящих логах самое важное всегда прячется среди шума 😉
+        </p>
+        <div class="actions-row">
+          <a href="../admin-backup/" class="btn-ghost" style="text-decoration:none;">/admin-backup/</a>
+          <a href="../krampus-lair/" class="btn-ghost" style="text-decoration:none;">/krampus-lair/</a>
+          <a href="../elf-diary/" class="btn-ghost" style="text-decoration:none;">/elf-diary/</a>
+          <a href="../index.html" class="btn-primary" style="text-decoration:none;">← Вернуться в терминал</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../app.js"></script>
+</body>
+</html>
