@@ -8,9 +8,9 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
 from config import Config
+from content import MESSAGES, STAGE_LABELS
 from db import QuestDatabase
 from handlers.utils import (
-    STAGE_LABELS,
     format_countdown,
     format_status_text,
     send_video_note_if_set,
@@ -29,7 +29,6 @@ from states import QuestStates
 
 router = Router(name="common")
 
-# Маппинг состояния вопроса -> номер вопроса (для выдачи подсказки)
 STATE_TO_QUESTION: dict[str, int] = {
     QuestStates.waiting_q1.state: 1,
     QuestStates.waiting_q2.state: 2,
@@ -69,33 +68,18 @@ async def cmd_start(
         await state.set_state(progress.current_state)
         stage_name = STAGE_LABELS.get(progress.current_state, progress.current_state)
         await message.answer(
-            f"🔄 <b>Сессия восстановлена, Агент {config.agent_name}!</b>\n\n"
-            f"Текущий этап: <b>{stage_name}</b>\n"
-            "Продолжай вводить ответ или флаг, либо нажми «💡 Нужна подсказка».",
+            MESSAGES["session_restored"].format(
+                agent_name=config.agent_name,
+                stage_name=stage_name,
+            ),
             reply_markup=main_reply_keyboard(),
         )
         return
 
-    welcome_text = (
-        f"🎄🔐 <b>OPERATION: SANTA'S FIREWALL</b>\n"
-        f"<i>// New Year 2027: Root Access — Дело о похищенном Оливье.exe</i>\n\n"
-        f"Агент <b>{config.agent_name}</b>, поздравляем с успешным завершением обучения по кибербезопасности! 🎓✨\n\n"
-        f"Твои навыки нужны прямо сейчас: неизвестный хакер (<b>Баг 2026 года / Grinch_0x26</b>) "
-        f"зашифровал новогодние подарки, похитил рецепт Оливье и заблокировал доступ к <b>2027 году</b>.\n\n"
-        f"🎯 <b>Твоя задача:</b>\n"
-        f"• Пройти 7 уровней защиты (бот + секретный сайт)\n"
-        f"• Ответить на <b>8 вопросов</b> (один из них — скрытый!)\n"
-        f"• Найти все флаги формата <code>NY2027{{...}}</code>\n"
-        f"• Вскрыть финальный сейф и получить главный ключ 🗝️\n\n"
-        f"Готова спасти Новый год?"
-    )
-
+    welcome_text = MESSAGES["welcome"].format(agent_name=config.agent_name)
     await message.answer(welcome_text, reply_markup=main_reply_keyboard())
     await send_video_note_if_set(message, config.video_notes.intro)
-    await message.answer(
-        "Нажми кнопку ниже, чтобы запустить протокол авторизации 👇",
-        reply_markup=start_quest_inline(),
-    )
+    await message.answer(MESSAGES["welcome_cta"], reply_markup=start_quest_inline())
 
 
 @router.message(Command("status"))
@@ -126,11 +110,11 @@ async def cmd_hint(
 
     current_state = await ensure_state_synced(message.from_user.id, state, db)
     if not current_state:
-        await message.answer("Сначала начни квест командой /start 🚀")
+        await message.answer(MESSAGES["hint_not_started"])
         return
 
     if current_state == QuestStates.completed.state:
-        await message.answer("🏆 Все уровни уже пройдены! Подсказки больше не нужны ✨")
+        await message.answer(MESSAGES["hint_completed"])
         return
 
     questions = build_questions(config)
@@ -143,11 +127,11 @@ async def cmd_hint(
         hint_text = STATE_HINTS[current_state]
 
     if not hint_text:
-        hint_text = "Проверь внимательно последнее сообщение бота или загляни в инструменты разработчика (F12)."
+        hint_text = MESSAGES["hint_fallback"]
 
     hints_count = await db.increment_hints(message.from_user.id)
     await message.answer(
-        f"💡 <b>Подсказка (использовано: {hints_count}):</b>\n\n{hint_text}"
+        MESSAGES["hint_format"].format(hints_count=hints_count, hint_text=hint_text)
     )
 
 
@@ -168,23 +152,15 @@ async def cmd_site(
 
     kb = web_app_inline(config)
     if not kb:
-        await message.answer(
-            "🌐 Ссылка на сайт квеста ещё не задана в <code>WEB_APP_URL</code> файла <code>.env</code>.\n"
-            "Задеплой папку <code>web/</code> на GitHub Pages / Vercel / Netlify и впиши URL в настройки!"
-        )
+        await message.answer(MESSAGES["site_no_url"])
         return
 
     key_info = (
-        f"\n🔑 Твой ключ доступа к терминалу: <code>{config.site_access_key}</code>"
+        MESSAGES["site_has_key"].format(site_access_key=config.site_access_key)
         if has_key
-        else "\n🔒 Ключ доступа к терминалу откроется после ответов на первые 2 вопроса."
+        else MESSAGES["site_no_key"]
     )
-    await message.answer(
-        f"🌐 <b>Новогодний терминал Санты</b>\n"
-        f"Для уровней с DevTools (F12) удобнее открыть сайт в браузере на ПК, "
-        f"но базовый интерфейс работает и в Telegram Mini App.{key_info}",
-        reply_markup=kb,
-    )
+    await message.answer(MESSAGES["site_message"].format(key_info=key_info), reply_markup=kb)
 
 
 @router.message(Command("timer"))
@@ -202,4 +178,4 @@ async def cb_refresh_timer(callback: CallbackQuery, config: Config) -> None:
             )
         except Exception:
             pass
-    await callback.answer("Таймер обновлён ⏳")
+    await callback.answer(MESSAGES["timer_refreshed"])

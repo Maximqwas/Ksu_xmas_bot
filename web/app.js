@@ -223,7 +223,7 @@ if (termForm) {
         break;
       case "cat":
         if (arg.toLowerCase() === "readme.txt") {
-          appendTerm("Записка от Бага 2026: «Я спрятал первый флаг прямо в HTML-коде этой открытки в Base64. Нажми F12, если сможешь!»", "gold");
+          appendTerm("Записка от помощника-эльфа: «Крампус стёр половину файлов, но я успел спрятать первый флаг прямо в HTML-коде этой страницы в Base64. Нажми F12 и восстанови его!»", "gold");
         } else if (arg.toLowerCase() === "robots.txt") {
           appendTerm("Открой /robots.txt в браузере — там спрятан секретный путь!", "ok");
         } else {
