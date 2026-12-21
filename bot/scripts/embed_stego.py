@@ -14,12 +14,16 @@ from __future__ import annotations
 import argparse
 import os
 import struct
+import sys
 import zlib
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 BOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BOT_DIR))
+from answers import KEYS_AND_FLAGS  # noqa: E402
+
 load_dotenv(BOT_DIR / ".env")
 load_dotenv(BOT_DIR.parent / ".env")
 
@@ -115,7 +119,7 @@ def embed_flag(input_path: Path | None, output_path: Path, flag: str) -> None:
 
 
 def main() -> None:
-    default_flag = os.getenv("FLAG_LEVEL2", "NY2027{st3g0_sn0wfl4k3}").strip()
+    default_flag = KEYS_AND_FLAGS["flag_level2"].strip()
     default_out = BOT_DIR / "assets" / "santa_firewall_clue.png"
 
     parser = argparse.ArgumentParser(description="Вшивание флага в картинку для Уровня 2")

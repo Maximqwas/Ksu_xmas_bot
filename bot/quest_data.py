@@ -6,6 +6,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from answers import QUESTION_ANSWERS
 from config import BOT_DIR, Config
 from content import FLAG_HINTS, QUESTIONS
 
@@ -57,13 +58,11 @@ def is_flag_valid(user_text: str, expected_flag: str, case_sensitive: bool = Fal
 
 
 def build_questions(config: Config) -> dict[int, QuestionItem]:
-    """Собирает все 8 вопросов из bot/content.py (с учётом Q7_VALID_ANSWERS из .env)."""
+    """Собирает все 8 вопросов из bot/content.py и ответы из bot/answers.py."""
     result: dict[int, QuestionItem] = {}
     for num, raw in QUESTIONS.items():
-        answers = list(raw.get("answers", []))
-        if num == 7 and config.q7_valid_answers:
-            # Объединяем варианты из content.py и .env без дубликатов
-            answers = list(dict.fromkeys([*config.q7_valid_answers, *answers]))
+        # Приоритет у bot/answers.py (если там заданы ответы для этого вопроса)
+        answers = list(QUESTION_ANSWERS.get(num) or raw.get("answers", []))
         raw_image = raw.get("image")
         image_path: Path | None = None
         if raw_image:

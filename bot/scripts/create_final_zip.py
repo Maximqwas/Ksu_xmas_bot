@@ -12,11 +12,15 @@ from __future__ import annotations
 
 import argparse
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 BOT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BOT_DIR))
+from answers import KEYS_AND_FLAGS  # noqa: E402
+
 load_dotenv(BOT_DIR / ".env")
 load_dotenv(BOT_DIR.parent / ".env")
 
@@ -118,8 +122,8 @@ def create_encrypted_zip(output_path: Path, password: str, agent_name: str, mast
 
 
 def main() -> None:
-    default_pass = os.getenv("ZIP_PASSWORD", "OLIVIE-22-3").strip()
-    default_code = os.getenv("FINAL_MASTER_CODE", "MASTER-NY2027-LOVE").strip()
+    default_pass = KEYS_AND_FLAGS["zip_password"].strip()
+    default_code = KEYS_AND_FLAGS["final_master_code"].strip()
     default_name = os.getenv("AGENT_NAME", "Ксюша").strip()
     default_out = BOT_DIR / "assets" / "gift_2027_encrypted.zip"
 

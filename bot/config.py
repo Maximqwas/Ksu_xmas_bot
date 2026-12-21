@@ -9,6 +9,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from answers import KEYS_AND_FLAGS, QUESTION_ANSWERS
+
 BOT_DIR = Path(__file__).resolve().parent
 load_dotenv(BOT_DIR / ".env")
 # Также поддерживаем .env в корне репозитория
@@ -93,10 +95,7 @@ def load_config() -> Config:
     target_str = os.getenv("NEW_YEAR_TARGET", "2027-01-01 00:00:00").strip()
     target_dt = datetime.strptime(target_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=tz)
 
-    q7_raw = os.getenv(
-        "Q7_VALID_ANSWERS",
-        "3,3 года,три,три года,3г,3 г,три годика,3 годика",
-    )
+    q7_answers = [ans.strip().lower() for ans in QUESTION_ANSWERS.get(7, []) if ans.strip()]
 
     return Config(
         bot_token=bot_token,
@@ -105,18 +104,18 @@ def load_config() -> Config:
         web_app_url=os.getenv("WEB_APP_URL", "").strip(),
         new_year_target=target_dt,
         timezone_offset_hours=tz_offset,
-        site_access_key=os.getenv("SITE_ACCESS_KEY", "OLIVIE-2027").strip(),
+        site_access_key=KEYS_AND_FLAGS["site_access_key"].strip(),
         flags=FlagsConfig(
-            level1=os.getenv("FLAG_LEVEL1", "NY2027{merry_ctf_g1rl}").strip(),
-            level2=os.getenv("FLAG_LEVEL2", "NY2027{st3g0_sn0wfl4k3}").strip(),
-            level3=os.getenv("FLAG_LEVEL3", "NY2027{FROST_CRYPT2}").strip(),
-            level4=os.getenv("FLAG_LEVEL4", "NY2027{sql1_s4nt4_byp4ss}").strip(),
-            level5=os.getenv("FLAG_LEVEL5", "NY2027{c00k13_m0nst3r_r00t}").strip(),
+            level1=KEYS_AND_FLAGS["flag_level1"].strip(),
+            level2=KEYS_AND_FLAGS["flag_level2"].strip(),
+            level3=KEYS_AND_FLAGS["flag_level3"].strip(),
+            level4=KEYS_AND_FLAGS["flag_level4"].strip(),
+            level5=KEYS_AND_FLAGS["flag_level5"].strip(),
         ),
-        hidden_q7_trigger=os.getenv("HIDDEN_Q7_TRIGGER", "HEARTBEAT_2027").strip(),
-        q7_valid_answers=_parse_str_list(q7_raw),
-        zip_password=os.getenv("ZIP_PASSWORD", "OLIVIE-22-3").strip(),
-        final_master_code=os.getenv("FINAL_MASTER_CODE", "MASTER-NY2027-LOVE").strip(),
+        hidden_q7_trigger=KEYS_AND_FLAGS["hidden_q7_trigger"].strip(),
+        q7_valid_answers=q7_answers,
+        zip_password=KEYS_AND_FLAGS["zip_password"].strip(),
+        final_master_code=KEYS_AND_FLAGS["final_master_code"].strip(),
         video_notes=VideoNotesConfig(
             intro=os.getenv("VIDEO_NOTE_INTRO", "").strip(),
             level2=os.getenv("VIDEO_NOTE_LEVEL2", "").strip(),
