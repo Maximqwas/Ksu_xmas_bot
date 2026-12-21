@@ -191,6 +191,22 @@ if (termForm) {
     const [cmd, ...rest] = raw.split(/\s+/);
     const arg = rest.join(" ");
 
+    // Принимаем ключ доступа напрямую в терминале (например: GIFT-0509 или unlock GIFT-0509)
+    const rawUpper = raw.toUpperCase();
+    const argUpper = arg.toUpperCase();
+    const expectedKey = QUEST_CONFIG.siteAccessKey.toUpperCase();
+    if (rawUpper === expectedKey || ((cmd.toLowerCase() === "unlock" || cmd.toLowerCase() === "key") && argUpper === expectedKey)) {
+      terminalUnlocked = true;
+      localStorage.setItem("ctf_key_unlocked", "true");
+      if (keyFeedback) {
+        keyFeedback.className = "feedback ok";
+        keyFeedback.textContent = "✅ Ключ принят! Терминал активирован.";
+      }
+      appendTerm(`[AUTH] Ключ ${expectedKey} подтверждён! Доступ к терминалу открыт.`, "ok");
+      appendTerm("[INFO] Попробуй команды `ls`, `cat readme.txt` или `help`.", "gold");
+      return;
+    }
+
     switch (cmd.toLowerCase()) {
       case "help":
         appendTerm("Доступные команды:");

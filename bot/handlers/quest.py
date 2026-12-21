@@ -305,7 +305,7 @@ async def handle_flag5(
     await db.mark_flag_found(message.from_user.id, "flag_5", QuestStates.waiting_q7_trigger.state)
     await state.set_state(QuestStates.waiting_q7_trigger)
 
-    kb = web_app_inline(config, section="robots.txt", label=BUTTONS["open_robots"])
+    kb = web_app_inline(config, section="", label=BUTTONS["open_robots"])
     await message.answer(MESSAGES["flag5_ok"], reply_markup=kb)
     await send_video_note_if_set(message, config.video_notes.level6)
 
