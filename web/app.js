@@ -19,16 +19,8 @@ if (window.Telegram && window.Telegram.WebApp) {
   } catch (_) {}
 }
 
-// Дружелюбная подсказка в консоли разработчика (F12 -> Console)
-console.log(
-  "%c🎄 OPERATION: SANTA'S FIREWALL // 2027",
-  "color:#00f5d4;font-size:16px;font-weight:bold;"
-);
-console.log(
-  "%c[HINT] Уровень 1: проверь HTML-комментарии во вкладке Elements (Base64).\n" +
-  "[HINT] Уровень 5: проверь Application -> Local Storage (is_admin) или Cookies (role).",
-  "color:#ffd166;font-size:12px;"
-);
+// Тихий лог загрузки терминала (без прямых спойлеров)
+console.log("%cSantaOS 2027.1 LTS — tty1 initialized", "color:#00f5d4;font-family:monospace;");
 
 // ----------------------------------------------------------------------------
 // 1. Анимация падающего снега
@@ -249,7 +241,7 @@ if (termForm) {
         }
         break;
       case "hint":
-        appendTerm("Подсказка: нажми F12 (или Ctrl+U) и найди комментарий [SANTA_FIREWALL_DEBUG :: LEVEL 1].", "gold");
+        appendTerm("Подсказка: внимательно изучи исходный код страницы (F12 -> Elements) в районе терминала.", "gold");
         break;
       case "clear":
         termOutput.innerHTML = "";
