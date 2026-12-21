@@ -5,7 +5,7 @@
 
 const QUEST_CONFIG = {
   // Должно совпадать с bot/.env
-  newYearTargetISO: "2027-01-01T00:00:00+03:00",
+  newYearTargetISO: "2027-01-01T00:00:00+02:00",
   siteAccessKey: "GIFT-0509",
   flagLevel4: "NY2027{sql1_s4nt4_byp4ss}",
   flagLevel5: "NY2027{c00k13_m0nst3r_r00t}",
