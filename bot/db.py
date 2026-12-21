@@ -37,10 +37,18 @@ class QuestDatabase:
                     flags_found TEXT NOT NULL DEFAULT '[]',
                     hints_used INTEGER NOT NULL DEFAULT 0,
                     started_at TEXT NOT NULL,
-                    completed_at TEXT
+                    completed_at TEXT,
+                    midnight_sent INTEGER NOT NULL DEFAULT 0
                 )
                 """
             )
+            # Мягкая миграция для уже созданной базы данных
+            try:
+                await db.execute(
+                    "ALTER TABLE user_progress ADD COLUMN midnight_sent INTEGER NOT NULL DEFAULT 0"
+                )
+            except aiosqlite.OperationalError:
+                pass
             await db.commit()
 
     async def get_progress(self, user_id: int) -> UserProgress | None:
@@ -173,6 +181,26 @@ class QuestDatabase:
         progress.current_state = completed_state
         progress.completed_at = now
         return progress
+
+    async def get_completed_pending_midnight(self) -> list[int]:
+        """Возвращает user_id игроков, завершивших квест и ещё не получивших письмо в полночь."""
+        async with aiosqlite.connect(self.db_path) as db:
+            async with db.execute(
+                """
+                SELECT user_id FROM user_progress
+                WHERE completed_at IS NOT NULL AND midnight_sent = 0
+                """
+            ) as cursor:
+                rows = await cursor.fetchall()
+                return [int(row[0]) for row in rows]
+
+    async def mark_midnight_sent(self, user_id: int) -> None:
+        async with aiosqlite.connect(self.db_path) as db:
+            await db.execute(
+                "UPDATE user_progress SET midnight_sent = 1 WHERE user_id = ?",
+                (user_id,),
+            )
+            await db.commit()
 
     async def reset_user(self, user_id: int) -> None:
         async with aiosqlite.connect(self.db_path) as db:
